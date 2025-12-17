@@ -1,1 +1,31 @@
+version: 2.1
 
+jobs:
+  tmate-debug:
+    docker:
+      - image: cimg/base:stable
+
+    steps:
+      - checkout
+
+      - run:
+          name: Install tmate
+          command: |
+            sudo apt update
+            sudo apt install -y tmate openssh-client
+
+      - run:
+          name: Start tmate (auto stop after 3 hours)
+          command: |
+            tmate -S /tmp/tmate.sock new-session -d
+            tmate -S /tmp/tmate.sock wait tmate-ready
+
+            echo "======================================"
+            echo " SSH ACCESS:"
+            tmate -S /tmp/tmate.sock display -p '#{tmate_ssh}'
+            echo " WEB ACCESS:"
+            tmate -S /tmp/tmate.sock display -p '#{tmate_web}'
+            echo "======================================"
+
+            echo "Session will AUTO CLOSE after 3 hours"
+            sleep 3h
