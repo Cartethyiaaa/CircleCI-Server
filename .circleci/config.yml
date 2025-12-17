@@ -4,7 +4,6 @@ jobs:
   tmate-debug:
     docker:
       - image: cimg/base:stable
-
     steps:
       - checkout
 
@@ -26,6 +25,12 @@ jobs:
             echo " WEB ACCESS:"
             tmate -S /tmp/tmate.sock display -p '#{tmate_web}'
             echo "======================================"
+            echo "tmate will close automatically after 3 hours"
 
-            echo "Session will AUTO CLOSE after 3 hours"
             sleep 3h
+
+workflows:
+  version: 2
+  debug-workflow:
+    jobs:
+      - tmate-debug
